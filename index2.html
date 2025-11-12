@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مرحبًا بك - MIKE TORINO</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+  font-family: "Cairo", sans-serif;
+  background: radial-gradient(circle at center, #0f172a, #020617);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.icon-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-main {
+  font-size: 90px;
+  color: #22c55e;
+  opacity: 0;
+  animation: popIn 1s ease forwards, glow 2s infinite alternate;
+}
+
+.icon-sub {
+  font-size: 35px;
+  color: #60a5fa;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards 1s;
+}
+
+h1 {
+  font-size: 28px;
+  color: #60a5fa;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards 1.5s;
+  text-shadow: 0 0 15px #60a5fa;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 8px #22c55e, 0 0 12px #22c55e; }
+  to { text-shadow: 0 0 25px #4ade80, 0 0 40px #86efac; }
+}
+
+footer {
+  position: absolute;
+  bottom: 10px;
+  color: #475569;
+  font-size: 13px;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards 2s;
+}
+</style>
+</head>
+<body>
+  <div class="icon-container">
+    <i class="fa-solid fa-shield-halved icon-main"></i>
+    <i class="fa-solid fa-key icon-sub"></i>
+    <h1 id="msg">جارٍ فك التشفير...</h1>
+  </div>
+  <footer>© 2025 MIKE TORINO SECURITY SYSTEM</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+const secretKey = "MIKE_SESSION_KEY";
+const urlParams = new URLSearchParams(window.location.search);
+const encrypted = urlParams.get('session');
+
+if (encrypted) {
+  try {
+    const decrypted = CryptoJS.AES.decrypt(decodeURIComponent(encrypted), secretKey);
+    const data = JSON.parse(decrypted.toString(CryptoJS.enc.Utf8));
+
+    // عرض الاسم بعد التأثير
+    setTimeout(() => {
+      document.getElementById("msg").innerHTML = `<i class='fa-solid fa-circle-check' style='color:#22c55e;'></i> مرحبًا بك ${data.user} 👋`;
+    }, 1500);
+
+    // انتقال تلقائي بعد 4 ثوانٍ
+    setTimeout(() => {
+      window.location.href = "https://lightgreen-elephant-404562.hostingersite.com/adx/";
+    }, 4500);
+
+  } catch (e) {
+    document.getElementById("msg").innerHTML = "<i class='fa-solid fa-triangle-exclamation' style='color:#f87171;'></i> فشل فك التشفير ❌";
+  }
+} else {
+  document.getElementById("msg").innerHTML = "<i class='fa-solid fa-lock' style='color:#fbbf24;'></i> لا توجد جلسة 🔒";
+}
+</script>
+</body>
+</html>
